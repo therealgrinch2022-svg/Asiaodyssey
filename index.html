@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AsiaOdyssey – Smart Travel Planner</title>
+<style>
+body {
+    margin:0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: white;
+    text-align:center;
+}
+header {
+    padding: 80px 20px;
+}
+h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+button {
+    padding: 15px 25px;
+    margin:10px;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+    cursor:pointer;
+}
+.primary {
+    background:#ff7e5f;
+    color:white;
+}
+.secondary {
+    background:white;
+    color:black;
+}
+.section {
+    padding:60px 20px;
+}
+.card {
+    background: rgba(255,255,255,0.1);
+    margin:10px;
+    padding:20px;
+    border-radius:12px;
+    display:inline-block;
+    width:250px;
+}
+input, select {
+    padding:10px;
+    margin:5px;
+    border-radius:6px;
+    border:none;
+}
+#result {
+    font-size:24px;
+    margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>AsiaOdyssey</h1>
+<p>Plan Smart. Travel Better. Save More.</p>
+<button class="primary">Calculate Trip</button>
+<button class="secondary">Explore Destinations</button>
+</header>
+
+<section class="section">
+<h2>Trip Cost Calculator</h2>
+
+<select id="country">
+<option value="50">Bali</option>
+<option value="45">Thailand</option>
+<option value="40">Vietnam</option>
+<option value="60">China</option>
+<option value="55">Philippines</option>
+<option value="35">Goa</option>
+<option value="150">UAE</option>
+</select>
+
+<input type="number" id="days" placeholder="Days">
+<input type="number" id="people" placeholder="People">
+
+<button class="primary" onclick="calculate()">Calculate</button>
+
+<div id="result"></div>
+
+</section>
+
+<section class="section">
+<h2>Top Destinations</h2>
+<div class="card">🇨🇳 China</div>
+<div class="card">🇮🇩 Bali</div>
+<div class="card">🇹🇭 Thailand</div>
+<div class="card">🇻🇳 Vietnam</div>
+<div class="card">🇵🇭 Philippines</div>
+<div class="card">🇮🇳 Goa</div>
+<div class="card">🇦🇪 UAE</div>
+</section>
+
+<script>
+function calculate() {
+    let countryCost = document.getElementById("country").value;
+    let days = document.getElementById("days").value;
+    let people = document.getElementById("people").value;
+
+    if(days == "" || people == "") {
+        document.getElementById("result").innerHTML = "Please fill all fields";
+        return;
+    }
+
+    let total = countryCost * days * people;
+    document.getElementById("result").innerHTML = 
+        "Estimated Budget: $" + total;
+}
+</script>
+
+</body>
+</html>
